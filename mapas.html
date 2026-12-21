@@ -60,7 +60,6 @@ footer{text-align:center;margin-top:30px}
 .mapa-c .num{font-style:italic;color:#d8c39b;font-size:15px;margin:2px 4px 0}
 .mapa-c .acciones{display:flex;gap:10px;margin:12px 4px 0;flex-wrap:wrap}
 .mapa-c .acciones a{font:700 14px/1 Cinzel,serif;text-decoration:none;padding:11px 14px;background:radial-gradient(circle at 38% 32%,#b8322a,#8a1913 55%,#5c0f0b);color:var(--crema);border-radius:4px}
-.cerrado{text-align:center;padding:26px 16px 22px}.cerrado .candado{font-size:44px}.cerrado .pista{font-style:italic;color:#e8d6b2;font-size:17px;margin:12px 6px 0;line-height:1.45}.cerrado b{color:#f2c66b;font-family:Cinzel,serif}
 .vacio{text-align:center;font-style:italic;font-size:19px;margin:40px auto 0;max-width:28ch;color:#3d2714}
 </style>
 </head>
@@ -108,27 +107,18 @@ footer{text-align:center;margin-top:30px}
  <section class="mapas" id="mapas" aria-label="Mapas de las batallas"></section>
  <p class="vacio" id="vacio" hidden>El primer mapa llega con el próximo vídeo. Vuelve pronto.</p>
 <script>
-// Los mapas, del más nuevo al más viejo. Cada uno tiene su página propia en m/ (el enlace que manda Muse al comentar MAPA en su reel).
-// galeria: desde ese día sale aquí; antes, solo una tarjeta cerrada que invita a comentar MAPA en el reel.
+// Los mapas, del más nuevo al más viejo. Cada mapa se sube aquí en cuanto está hecho: Muse descarga la imagen (mapas/NN-titulo.png) y la manda por privado a quien comenta MAPA.
 const MAPAS = [
-  {n: 60, titulo: "Hattin", fecha: "3 y 4 de julio de 1187", img: "mapas/60-hattin.png", galeria: "2027-01-04"},
-  {n: 59, titulo: "Berezina", fecha: "26–29 de noviembre de 1812", img: "mapas/59-berezina.png", galeria: "2027-01-04"},
-  {n: 58, titulo: "Farsalia", fecha: "9 de agosto del 48 a. C.", img: "mapas/58-farsalia.png", galeria: "2026-12-20"},
-  {n: 56, titulo: "Austerlitz", fecha: "2 de diciembre de 1805", img: "mapas/56-austerlitz.png", galeria: "2026-12-18"},
-  {n: 44, titulo: "Gaugamela", fecha: "1 de octubre del 331 a. C.", img: "mapas/44-gaugamela.png", galeria: "2026-12-17"},
+  {n: 60, titulo: "Hattin", fecha: "3 y 4 de julio de 1187", img: "mapas/60-hattin.png"},
+  {n: 59, titulo: "Berezina", fecha: "26–29 de noviembre de 1812", img: "mapas/59-berezina.png"},
+  {n: 58, titulo: "Farsalia", fecha: "9 de agosto del 48 a. C.", img: "mapas/58-farsalia.png"},
+  {n: 56, titulo: "Austerlitz", fecha: "2 de diciembre de 1805", img: "mapas/56-austerlitz.png"},
+  {n: 44, titulo: "Gaugamela", fecha: "1 de octubre del 331 a. C.", img: "mapas/44-gaugamela.png"},
 ];
 const caja = document.getElementById("mapas");
 if (!MAPAS.length) document.getElementById("vacio").hidden = false;
-const hoy = new Date().toISOString().slice(0, 10);
-const fmt = d => new Date(d + "T12:00:00").toLocaleDateString("es-ES", {day: "numeric", month: "long"});
 for (const m of MAPAS) {
   const el = document.createElement("article");
-  if (m.galeria > hoy) {
-    el.className = "mapa-c cerrado";
-    el.innerHTML = `<div class="candado">🔒</div><h2>${m.titulo}</h2><p class="num">${m.fecha}</p>
-     <p class="pista">Comenta <b>MAPA</b> en el reel de ${m.titulo} y te lo mando ya por privado.<br>Aquí, a partir del ${fmt(m.galeria)}.</p>`;
-    caja.appendChild(el); continue;
-  }
   el.className = "mapa-c"; el.id = "v" + m.n;
   el.innerHTML = `<img loading="lazy" alt="Mapa de la batalla: ${m.titulo}" src="${m.img}">
    <h2>${m.titulo}</h2><p class="num">${m.fecha}</p>
