@@ -52,14 +52,37 @@ footer{text-align:center;margin-top:30px}
 @media(prefers-reduced-motion:reduce){nav a{transition:none}nav a:hover,nav a:focus-visible{transform:none}}
 .volver{display:inline-flex;align-items:center;gap:6px;font:700 14px/1 Cinzel,serif;color:var(--sangre);text-decoration:none;margin-bottom:6px}
 .volver svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.mapas{display:grid;gap:26px;margin-top:36px}
+.leyenda{margin-top:30px;padding:16px 14px 14px;background:#e5d9bfd9;border:1.5px solid var(--ink);box-shadow:inset 0 0 0 4px #e5d9bf,inset 0 0 0 5px #8d6e47,0 6px 12px #3b240f55;scroll-margin-top:12px}
+.leyenda h2{font:800 20px/1 Cinzel,serif;letter-spacing:.16em;text-align:center;margin:2px 0 0}
+.leyenda .guia{font-style:italic;text-align:center;font-size:16px;margin:6px 0 10px;color:#3d2714}
+.leyenda input{display:block;width:100%;font:17px/1.2 "IM Fell English",Georgia,serif;color:var(--ink);background:#f3ead4;border:1px solid var(--borde);border-radius:3px;padding:11px 12px;margin:0 0 10px}
+.leyenda input::placeholder{color:#6b4e2e;opacity:1}
+.leyenda details{border-top:1px solid #8d6e47}
+.leyenda summary{display:grid;grid-template-columns:minmax(0,1fr) auto 18px;align-items:center;gap:10px;min-height:50px;padding:6px;cursor:pointer;list-style:none;font:700 17px/1.15 Cinzel,serif}
+.leyenda summary::-webkit-details-marker{display:none}
+.leyenda summary .cuantos{font:700 14px/1 Cinzel,serif;color:var(--crema);background:var(--sangre);min-width:26px;padding:6px 7px;text-align:center;border-radius:13px}
+.leyenda summary svg{width:18px;height:18px;fill:none;stroke:var(--sangre);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s ease}
+.leyenda details[open] summary svg{transform:rotate(180deg)}
+.leyenda ul{list-style:none;margin:0 0 8px;padding:0;max-height:348px;overflow-y:auto}
+.leyenda li a{display:block;text-decoration:none;padding:8px 10px;min-height:52px;border-left:3px solid transparent;border-top:1px dotted #8d6e4788}
+.leyenda li a b{display:block;font:700 16px/1.2 Cinzel,serif}
+.leyenda li a span{font-style:italic;font-size:15px;line-height:1.25;color:#4d3319;display:block}
+.leyenda li a:hover{background:#c6b08666}
+.leyenda li a[aria-current]{border-left-color:var(--sangre);background:#c6b08699}
+.leyenda li a[aria-current] b{color:var(--sangre)}
+.leyenda :is(a,summary,input):focus-visible{outline:2px solid var(--sangre);outline-offset:-2px}
+.leyenda .nada{font-style:italic;text-align:center;margin:10px 0 4px}
+.mapas{margin-top:26px;scroll-margin-top:10px}
+.mapas .rotulo{font:700 14px/1 Cinzel,serif;letter-spacing:.08em;color:var(--sangre);text-align:center;margin:0 0 10px}
 .mapa-c{background:linear-gradient(180deg,#2c1b0e,#170d06);color:var(--crema);padding:12px 12px 16px;filter:drop-shadow(0 6px 7px #3b240f80);
  clip-path:polygon(0 1%,3% 0,22% 1%,41% 0,63% 1%,84% 0,100% 1%,99% 50%,100% 99%,80% 100%,58% 99%,37% 100%,16% 99%,1% 100%,0 52%)}
-.mapa-c img{display:block;width:100%;height:auto;background:#c6b086}
+.mapa-c img{display:block;width:100%;height:auto;aspect-ratio:auto 9/16;background:#c6b086}
 .mapa-c h2{font:700 21px/1.15 Cinzel,serif;margin:12px 4px 0}
 .mapa-c .num{font-style:italic;color:#d8c39b;font-size:15px;margin:2px 4px 0}
 .mapa-c .acciones{display:flex;gap:10px;margin:12px 4px 0;flex-wrap:wrap}
 .mapa-c .acciones a{font:700 14px/1 Cinzel,serif;text-decoration:none;padding:11px 14px;background:radial-gradient(circle at 38% 32%,#b8322a,#8a1913 55%,#5c0f0b);color:var(--crema);border-radius:4px}
+.mapa-c .acciones a.otra{background:none;box-shadow:inset 0 0 0 1.5px #d8c39b}
+@media(prefers-reduced-motion:reduce){.leyenda summary svg{transition:none}}
 .vacio{text-align:center;font-style:italic;font-size:19px;margin:40px auto 0;max-width:28ch;color:#3d2714}
 </style>
 </head>
@@ -104,30 +127,100 @@ footer{text-align:center;margin-top:30px}
   <p class="lema">Los mapas de las batallas</p>
  </section>
 
+ <section class="leyenda" id="leyenda" aria-labelledby="t-leyenda" hidden>
+  <h2 id="t-leyenda">LEYENDA</h2>
+  <p class="guia">Elige una época y toca una batalla</p>
+  <input id="busca" type="search" placeholder="Busca una batalla o un general" aria-label="Busca una batalla o un general" autocomplete="off">
+  <div id="epocas"></div>
+  <p class="nada" id="nada" role="status" hidden>No hay ningún mapa con ese nombre.</p>
+ </section>
  <section class="mapas" id="mapas" aria-label="Mapas de las batallas"></section>
  <p class="vacio" id="vacio" hidden>El primer mapa llega con el próximo vídeo. Vuelve pronto.</p>
 <script>
 // Los mapas, del más nuevo al más viejo. Cada mapa se sube aquí en cuanto está hecho: Muse descarga la imagen (mapas/NN-titulo.png) y la manda por privado a quien comenta MAPA.
+// Para añadir uno basta con su fila arriba del todo: la página lo coloca sola en su época de la leyenda según el año de "fecha", y enseña en grande el primero de la lista.
+// "quien" (opcional) es el personaje, cuando no sale ya en el título. "epoca" (opcional) fuerza la época si la fecha no lleva año.
 const MAPAS = [
   {n: "P06", titulo: "Napoleón en Arcole", fecha: "15–17 de noviembre de 1796", img: "mapas/P06-arcole.jpg"},
   {n: "P05", titulo: "Alejandro en Tiro", fecha: "332 a. C.", img: "mapas/P05-tiro.jpg"},
   {n: 62, titulo: "Espartaco contra Roma", fecha: "72 y 71 a. C.", img: "mapas/62-espartaco-contra-roma.png"},
   {n: 61, titulo: "Espartaco en el Vesubio", fecha: "73 a. C.", img: "mapas/61-espartaco-vesubio.png"},
-  {n: 60, titulo: "Hattin", fecha: "3 y 4 de julio de 1187", img: "mapas/60-hattin.png"},
-  {n: 59, titulo: "Berezina", fecha: "26–29 de noviembre de 1812", img: "mapas/59-berezina.png"},
-  {n: 58, titulo: "Farsalia", fecha: "9 de agosto del 48 a. C.", img: "mapas/58-farsalia.png"},
-  {n: 56, titulo: "Austerlitz", fecha: "2 de diciembre de 1805", img: "mapas/56-austerlitz.png"},
-  {n: 44, titulo: "Gaugamela", fecha: "1 de octubre del 331 a. C.", img: "mapas/44-gaugamela.png"},
+  {n: 60, titulo: "Hattin", quien: "Saladino", fecha: "3 y 4 de julio de 1187", img: "mapas/60-hattin.png"},
+  {n: 59, titulo: "Berezina", quien: "Napoleón", fecha: "26–29 de noviembre de 1812", img: "mapas/59-berezina.png"},
+  {n: 58, titulo: "Farsalia", quien: "Julio César", fecha: "9 de agosto del 48 a. C.", img: "mapas/58-farsalia.png"},
+  {n: 56, titulo: "Austerlitz", quien: "Napoleón", fecha: "2 de diciembre de 1805", img: "mapas/56-austerlitz.png"},
+  {n: 44, titulo: "Gaugamela", quien: "Alejandro Magno", fecha: "1 de octubre del 331 a. C.", img: "mapas/44-gaugamela.png"},
 ];
-const caja = document.getElementById("mapas");
-if (!MAPAS.length) document.getElementById("vacio").hidden = false;
-for (const m of MAPAS) {
-  const el = document.createElement("article");
-  el.className = "mapa-c"; el.id = "v" + m.n;
-  el.innerHTML = `<img loading="lazy" alt="Mapa de la batalla: ${m.titulo}" src="${m.img}">
-   <h2>${m.titulo}</h2><p class="num">${m.fecha}</p>
-   <div class="acciones"><a href="${m.img}" target="_blank" rel="noopener">Ver grande</a><a href="${m.img}" download>Descargar</a></div>`;
-  caja.appendChild(el);
+const EPOCAS = [["Antigüedad", 476], ["Edad Media", 1492], ["Edad Moderna", 1789], ["Napoleón y el siglo XIX", 1901], ["Siglo XX en adelante", Infinity]];
+const anio = m => {
+  const antes = m.fecha.match(/(\d+)\s*a\.\s*C/);
+  if (antes) return -antes[1];
+  const n = m.fecha.match(/\d+/g);
+  return n ? +n[n.length - 1] : NaN;
+};
+const epocaDe = m => m.epoca || (EPOCAS.find(e => anio(m) < e[1]) || ["Otras batallas"])[0];
+const llano = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const $ = id => document.getElementById(id);
+const caja = $("mapas"), leyenda = $("leyenda"), busca = $("busca");
+const suave = matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth";
+
+// Un solo mapa en grande: el último, o el que se elija en la leyenda.
+function ensena(m) {
+  caja.innerHTML = `<p class="rotulo">${m === MAPAS[0] ? "EL ÚLTIMO MAPA" : epocaDe(m).toUpperCase()}</p>
+   <article class="mapa-c"><img alt="Mapa de la batalla: ${m.titulo}" src="${m.img}">
+   <h2>${m.titulo}</h2><p class="num">${m.quien ? m.quien + " · " : ""}${m.fecha}</p>
+   <div class="acciones"><a href="${m.img}" target="_blank" rel="noopener">Ver grande</a><a href="${m.img}" download>Descargar</a><a class="otra" href="#leyenda">Ver otro mapa</a></div></article>`;
+  for (const a of leyenda.querySelectorAll("li a"))
+    a.dataset.n === String(m.n) ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
+}
+// Los enlaces a un mapa concreto (mapas.html#v60) siguen funcionando.
+function segunEnlace() {
+  const m = MAPAS.find(x => "#v" + x.n === location.hash);
+  if (m) { ensena(m); caja.scrollIntoView(); }
+  return m;
+}
+
+if (!MAPAS.length) $("vacio").hidden = false;
+else {
+  leyenda.hidden = false;
+  for (const nombre of [...new Set([...EPOCAS.map(e => e[0]), ...MAPAS.map(epocaDe)])]) {
+    const suyos = MAPAS.filter(m => epocaDe(m) === nombre).sort((a, b) => anio(a) - anio(b) || 0);
+    if (!suyos.length) continue;
+    const d = document.createElement("details");
+    d.innerHTML = `<summary>${nombre}<span class="cuantos" aria-label="${suyos.length} mapas">${suyos.length}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary>
+     <ul>${suyos.map(m => `<li><a href="${m.img}" data-n="${m.n}"><b>${m.titulo}</b><span>${m.quien ? m.quien + " · " : ""}${m.fecha}</span></a></li>`).join("")}</ul>`;
+    // Solo una época abierta a la vez, para que la página no crezca.
+    d.querySelector("summary").addEventListener("click", () => {
+      if (!busca.value.trim()) for (const o of $("epocas").children) if (o !== d) o.open = false;
+    });
+    $("epocas").appendChild(d);
+  }
+  $("epocas").addEventListener("click", e => {
+    const a = e.target.closest("a[data-n]");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    ensena(MAPAS.find(m => String(m.n) === a.dataset.n));
+    history.replaceState(null, "", "#v" + a.dataset.n);
+    caja.scrollIntoView({behavior: suave});
+  });
+  caja.addEventListener("click", e => {
+    if (!e.target.closest(".otra")) return;
+    e.preventDefault();
+    leyenda.scrollIntoView({behavior: suave});
+  });
+  busca.addEventListener("input", () => {
+    const q = llano(busca.value.trim());
+    let hay = 0;
+    for (const d of $("epocas").children) {
+      let n = 0;
+      for (const li of d.querySelectorAll("li")) { li.hidden = !llano(li.textContent).includes(q); if (!li.hidden) n++; }
+      d.hidden = !n; d.open = !!q && n > 0; hay += n;
+      d.querySelector(".cuantos").textContent = n;
+    }
+    $("nada").hidden = hay > 0;
+  });
+  addEventListener("hashchange", segunEnlace);
+  if (!segunEnlace()) ensena(MAPAS[0]);
 }
 </script>
 
