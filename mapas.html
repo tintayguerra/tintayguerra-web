@@ -140,7 +140,9 @@ footer{text-align:center;margin-top:30px}
 // Los mapas, del más nuevo al más viejo. Cada mapa se sube aquí en cuanto está hecho: Muse descarga la imagen (mapas/NN-titulo.png) y la manda por privado a quien comenta MAPA.
 // Para añadir uno basta con su fila arriba del todo: la página lo coloca sola en su época de la leyenda según el año de "fecha", y enseña en grande el primero de la lista.
 // "quien" (opcional) es el personaje, cuando no sale ya en el título. "epoca" (opcional) fuerza la época si la fecha no lleva año.
+// "desde" (opcional) es la hora a la que sale su vídeo: hasta entonces la galería no enseña el mapa (la imagen ya puede estar subida). Ejemplo: desde: "2027-01-02T17:00:00+01:00".
 const MAPAS = [
+  {n: "P07", titulo: "César en el Sabis", quien: "Julio César", fecha: "57 a. C.", img: "mapas/P07-sabis.jpg", desde: "2027-01-02T17:00:00+01:00"},
   {n: "P06", titulo: "Napoleón en Arcole", fecha: "15–17 de noviembre de 1796", img: "mapas/P06-arcole.jpg"},
   {n: "P05", titulo: "Alejandro en Tiro", fecha: "332 a. C.", img: "mapas/P05-tiro.jpg"},
   {n: 63, titulo: "El Cid en Cuarte", fecha: "21 de octubre de 1094", img: "mapas/63-cuarte.jpg"},
@@ -151,7 +153,7 @@ const MAPAS = [
   {n: 58, titulo: "Farsalia", quien: "Julio César", fecha: "9 de agosto del 48 a. C.", img: "mapas/58-farsalia.png"},
   {n: 56, titulo: "Austerlitz", quien: "Napoleón", fecha: "2 de diciembre de 1805", img: "mapas/56-austerlitz.png"},
   {n: 44, titulo: "Gaugamela", quien: "Alejandro Magno", fecha: "1 de octubre del 331 a. C.", img: "mapas/44-gaugamela.png"},
-];
+].filter(m => !m.desde || Date.now() >= Date.parse(m.desde));
 const EPOCAS = [["Antigüedad", 476], ["Edad Media", 1492], ["Edad Moderna", 1789], ["Napoleón y el siglo XIX", 1901], ["Siglo XX en adelante", Infinity]];
 const anio = m => {
   const antes = m.fecha.match(/(\d+)\s*a\.\s*C/);
